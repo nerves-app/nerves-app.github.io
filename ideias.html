@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ideias · NERVES</title>
+<meta name="description" content="Conte o que o NERVES devia aprender a fazer. Toda ideia chega direto pro criador.">
+<meta name="theme-color" content="#04090f">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#04090f;--linha:rgba(110,200,255,.2);--ciano:#5fd4ff;--ciano2:#aeeaff;--ouro:#e8b54a;--tx:#e8f4fb;--tx2:#8fa7b9}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.6 Inter,system-ui,sans-serif;min-height:100svh;overflow-x:hidden}
+h1,h2,h3{font-family:Saira,Inter,sans-serif;margin:0;line-height:1.05}
+a{color:var(--ciano)}
+:focus-visible{outline:2px solid var(--ouro);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+header{position:relative;z-index:3;border-bottom:1px solid var(--linha)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.marca{display:flex;align-items:center;gap:12px;color:var(--tx);text-decoration:none;font:500 16px Saira,sans-serif;letter-spacing:.34em}
+.marca svg{width:30px;height:30px}
+header nav a{color:var(--tx2);text-decoration:none;font-size:15px;margin-left:22px}header nav a:hover{color:var(--tx)}
+
+/* fundo: a "frequencia" que o Nerves escuta */
+#onda{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.9}
+main{position:relative;z-index:2;padding:clamp(48px,8vw,96px) 0 90px}
+.grade{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,80px);align-items:start}
+.ola{font:500 13px Saira,sans-serif;letter-spacing:.42em;color:var(--ouro);margin:0 0 18px}
+h1{font-size:clamp(40px,6.4vw,76px);font-weight:700;letter-spacing:-.01em}
+h1 .cursor{display:inline-block;width:.09em;height:.82em;margin-left:.08em;background:var(--ciano);vertical-align:-.06em;animation:pisca 1.1s steps(1) infinite;box-shadow:0 0 18px var(--ciano)}
+@keyframes pisca{50%{opacity:0}}
+.lead{color:var(--tx2);font-size:clamp(17px,1.5vw,19px);max-width:34ch;margin:22px 0 40px}
+.fluxo{list-style:none;margin:0;padding:0;border-left:1px solid var(--linha)}
+.fluxo li{position:relative;padding:0 0 26px 26px}
+.fluxo li::before{content:"";position:absolute;left:-6px;top:7px;width:11px;height:11px;background:var(--bg);border:2px solid var(--ciano);transform:rotate(45deg)}
+.fluxo li:last-child{padding-bottom:0}.fluxo li:last-child::before{background:var(--ouro);border-color:var(--ouro)}
+.fluxo b{display:block;font:600 18px Saira,sans-serif;letter-spacing:.02em}
+.fluxo span{color:var(--tx2);font-size:15px}
+
+/* o cartao */
+.cartao{position:relative;padding:clamp(24px,3.4vw,40px);background:linear-gradient(180deg,rgba(14,36,56,.78),rgba(6,16,26,.88));border:1px solid var(--linha);backdrop-filter:blur(10px);clip-path:polygon(26px 0,100% 0,100% calc(100% - 26px),calc(100% - 26px) 100%,0 100%,0 26px);box-shadow:inset 0 0 80px -40px rgba(95,212,255,.5)}
+.cartao::before,.cartao::after{content:"";position:absolute;width:46px;height:46px;pointer-events:none}
+.cartao::before{top:12px;left:12px;border-top:2px solid var(--ciano);border-left:2px solid var(--ciano)}
+.cartao::after{right:12px;bottom:12px;border-right:2px solid var(--ouro);border-bottom:2px solid var(--ouro)}
+.rot{font:500 12.5px Saira,sans-serif;letter-spacing:.3em;color:var(--ciano2);margin:0 0 12px;display:flex;justify-content:space-between;gap:12px}
+.rot em{font-style:normal;letter-spacing:.08em;color:var(--tx2)}
+fieldset{border:0;margin:0 0 26px;padding:0}
+legend{padding:0;width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative;cursor:pointer}
+.chips input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chips span{display:inline-flex;align-items:center;gap:8px;padding:9px 15px;font-size:14.5px;color:var(--tx2);border:1px solid var(--linha);background:rgba(255,255,255,.02);transition:color .2s,border-color .2s,background .2s}
+.chips svg{width:16px;height:16px;flex:none}
+.chips label:hover span{color:var(--tx);border-color:rgba(95,212,255,.45)}
+.chips input:checked+span{color:#021019;background:var(--ciano);border-color:var(--ciano);box-shadow:0 0 24px -4px rgba(95,212,255,.6)}
+.chips input:focus-visible+span{outline:2px solid var(--ouro);outline-offset:3px}
+
+.console{position:relative;border:1px solid rgba(95,212,255,.35);background:rgba(2,8,14,.7);transition:border-color .2s,box-shadow .2s}
+.console:focus-within{border-color:var(--ciano);box-shadow:0 0 0 1px var(--ciano),0 0 40px -12px rgba(95,212,255,.7)}
+.console .pre{position:absolute;left:16px;top:15px;font:600 15px Saira,sans-serif;color:var(--ouro);letter-spacing:.06em;pointer-events:none}
+textarea{display:block;width:100%;min-height:170px;resize:vertical;padding:14px 16px 34px 84px;border:0;background:transparent;color:var(--tx);font:16.5px/1.6 Inter,sans-serif}
+textarea:focus{outline:none}
+textarea::placeholder{color:#55707f}
+.conta{position:absolute;right:12px;bottom:8px;font:500 12.5px Saira,sans-serif;letter-spacing:.08em;color:var(--tx2)}
+.conta.perto{color:var(--ouro)}
+.dois{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.campo label{display:block;font-size:13.5px;color:var(--tx2);margin:0 0 6px}
+.campo input{width:100%;height:46px;padding:0 14px;border:1px solid var(--linha);background:rgba(2,8,14,.6);color:var(--tx);font:15.5px Inter,sans-serif}
+.campo input:focus{outline:none;border-color:var(--ciano);box-shadow:0 0 0 1px var(--ciano)}
+.dica{font-size:13.5px;color:var(--tx2);margin:8px 0 0}
+.escondido{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.envia{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:28px}
+button{display:inline-flex;align-items:center;gap:12px;min-height:54px;padding:0 30px;border:0;cursor:pointer;font:600 16px Saira,sans-serif;letter-spacing:.08em;color:#021019;background:var(--ciano);clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);transition:background .2s,box-shadow .2s}
+button:hover{background:var(--ciano2);box-shadow:0 0 40px rgba(95,212,255,.5)}
+button[disabled]{opacity:.6;cursor:wait}
+button svg{width:18px;height:18px}
+.erro{color:#ff9a8a;font-size:15px;min-height:1.4em;margin:0}
+
+/* enviado */
+.feito{display:none;text-align:center;padding:30px 0 10px}
+.cartao.ok form{display:none}.cartao.ok .feito{display:block;animation:surge .7s cubic-bezier(.2,.7,.2,1) both}
+@keyframes surge{from{opacity:0;transform:translateY(16px);filter:blur(6px)}}
+.feito svg{width:118px;height:118px;margin:0 auto 18px;display:block;overflow:visible}
+.feito .an{fill:none;stroke:var(--ciano);stroke-width:2;stroke-dasharray:340;stroke-dashoffset:340;animation:risca 1s .1s ease forwards}
+.feito .an2{fill:none;stroke:rgba(95,212,255,.25);stroke-width:1}
+.feito .ck{fill:none;stroke:var(--ouro);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:60;animation:risca .5s .9s ease forwards}
+@keyframes risca{to{stroke-dashoffset:0}}
+.feito h2{font-size:clamp(30px,4vw,42px);font-weight:600}
+.feito p{color:var(--tx2);max-width:36ch;margin:12px auto 26px}
+.feito button{background:transparent;color:var(--tx);border:1px solid var(--ciano)}
+.feito button:hover{background:rgba(95,212,255,.14)}
+
+footer{position:relative;z-index:2;border-top:1px solid var(--linha);padding:26px 0 36px;color:var(--tx2);font-size:14px}
+footer a{color:var(--tx2)}footer a:hover{color:var(--tx)}
+@media(max-width:900px){.grade{grid-template-columns:1fr}.lead{max-width:none}}
+@media(max-width:560px){.dois{grid-template-columns:1fr}textarea{padding-left:16px;padding-top:44px}.console .pre{top:12px}header nav a:not(:last-child){display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.feito .an,.feito .ck{stroke-dashoffset:0}}
+</style></head><body>
+<canvas id="onda" aria-hidden="true"></canvas>
+<header><div class="wrap">
+ <a class="marca" href="./" aria-label="NERVES, início"><svg viewBox="0 0 40 40"><path d="M20 2 36 11v18L20 38 4 29V11z" fill="none" stroke="#5fd4ff" stroke-width="2"/><path d="M14 27V13l12 14V13" fill="none" stroke="#e8b54a" stroke-width="2.6" stroke-linejoin="round"/></svg><span>N.E.R.V.E.S.</span></a>
+ <nav><a href="novidades.html">Novidades</a><a href="./#comprar">Comprar</a></nav>
+</div></header>
+
+<main><div class="wrap grade">
+ <section>
+  <p class="ola">IDEIAS</p>
+  <h1>O que o NERVES devia aprender<span class="cursor" aria-hidden="true"></span></h1>
+  <p class="lead">Conta aqui o que você queria pedir pra ele e ele ainda não faz. Cada ideia chega direto pra mim, que criei o NERVES.</p>
+  <ol class="fluxo">
+   <li><b>Você manda</b><span>Pode ser simples, tipo “Nerves, me acorda com a previsão do tempo”.</span></li>
+   <li><b>Eu leio uma por uma</b><span>Nada de robô respondendo. Se você deixar um contato, eu posso te chamar pra entender melhor.</span></li>
+   <li><b>As melhores viram atualização</b><span>E chegam sozinhas no NERVES de todo mundo. Dá pra acompanhar em <a href="novidades.html">Novidades</a>.</span></li>
+  </ol>
+ </section>
+
+ <div class="cartao" id="cartao">
+  <form id="f" novalidate>
+   <fieldset><legend class="rot">SOBRE O QUÊ?</legend>
+    <div class="chips">
+     <label><input type="radio" name="tipo" value="Comando de voz" checked><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Comando de voz</span></label>
+     <label><input type="radio" name="tipo" value="WhatsApp e mensagens"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v11H9l-5 4z"/></svg>WhatsApp e mensagens</span></label>
+     <label><input type="radio" name="tipo" value="Música e vídeos"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>Música e vídeos</span></label>
+     <label><input type="radio" name="tipo" value="Jogos"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 8h10a4 4 0 0 1 4 4v1a3 3 0 0 1-5.4 1.8L14 13h-4l-1.6 1.8A3 3 0 0 1 3 13v-1a4 4 0 0 1 4-4zM8 10v4M6 12h4"/></svg>Jogos</span></label>
+     <label><input type="radio" name="tipo" value="Visual do painel"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4"/></svg>Visual do painel</span></label>
+     <label><input type="radio" name="tipo" value="Outra coisa"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l2.4 5.6L20 9.4l-4.4 3.8 1.3 5.8L12 16l-4.9 3 1.3-5.8L4 9.4l5.6-.8z"/></svg>Outra coisa</span></label>
+    </div>
+   </fieldset>
+
+   <label class="rot" for="texto">SUA IDEIA <em id="conta-rot"></em></label>
+   <div class="console"><span class="pre" aria-hidden="true">Nerves,</span>
+    <textarea id="texto" name="texto" maxlength="1200" required placeholder="lê em voz alta os e-mails novos quando eu chegar em casa"></textarea>
+    <span class="conta" id="conta" aria-live="polite">0 / 1200</span>
+   </div>
+
+   <div class="dois">
+    <div class="campo"><label for="nome">Seu nome <small>(se quiser)</small></label><input id="nome" name="nome" maxlength="60" autocomplete="given-name"></div>
+    <div class="campo"><label for="contato">WhatsApp ou e-mail <small>(se quiser resposta)</small></label><input id="contato" name="contato" maxlength="120" autocomplete="email"></div>
+   </div>
+   <div class="escondido" aria-hidden="true"><label>Site <input name="site" tabindex="-1" autocomplete="off"></label></div>
+
+   <div class="envia">
+    <button id="bt" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l16-8-6 16-2.5-6.5z"/></svg>Enviar ideia</button>
+    <p class="erro" id="erro" role="alert"></p>
+   </div>
+  </form>
+
+  <div class="feito" id="feito" tabindex="-1">
+   <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="an2" cx="60" cy="60" r="56"/><circle class="an" cx="60" cy="60" r="54"/><path class="ck" d="M40 62l14 14 28-30"/></svg>
+   <h2>Ideia recebida</h2>
+   <p>Valeu! Ela já chegou pra mim. Se virar atualização, aparece em Novidades e chega sozinha no seu NERVES.</p>
+   <button type="button" id="outra">Mandar outra ideia</button>
+  </div>
+ </div>
+</div></main>
+
+<footer><div class="wrap">N.E.R.V.E.S. · <a href="./">Início</a> · <a href="novidades.html">Novidades</a> · <a href="termos.html">Termos de uso</a> · <a href="privacidade.html">Privacidade</a></div></footer>
+
+<script>
+const FORM='https://formsubmit.co/ajax/eliassilva7476@gmail.com';
+const $=id=>document.getElementById(id);
+// exemplos que vao trocando no campo vazio
+const EX=['lê em voz alta os e-mails novos quando eu chegar em casa','avisa quando meu jogo terminar de baixar','cria uma playlist com as músicas que eu mais pulo','me lembra de tomar água a cada 2 horas no trabalho','abre o Discord e entra na call dos amigos','fala o placar do meu time quando sair gol'];
+let ei=0;setInterval(()=>{const t=$('texto');if(!t.value&&document.activeElement!==t){ei=(ei+1)%EX.length;t.placeholder=EX[ei]}},3800);
+const conta=()=>{const n=$('texto').value.length;$('conta').textContent=n+' / 1200';$('conta').classList.toggle('perto',n>1050)};
+$('texto').addEventListener('input',conta);
+$('f').addEventListener('submit',async e=>{
+ e.preventDefault();$('erro').textContent='';
+ const txt=$('texto').value.trim();
+ if(txt.length<8){$('erro').textContent='Escreve um pouquinho mais pra eu entender a ideia.';$('texto').focus();return}
+ const b=$('bt');b.disabled=true;b.lastChild.textContent='Enviando…';
+ try{
+  const fd=new FormData($('f'));
+  if(fd.get('site'))throw new Error('');
+  const r=await fetch(FORM,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({
+   _subject:'💡 Ideia nova pro NERVES ('+fd.get('tipo')+')',_template:'table',_captcha:'false',
+   Assunto:fd.get('tipo'),Ideia:'Nerves, '+txt,Nome:fd.get('nome')||'(não informou)',Contato:fd.get('contato')||'(não informou)'})});
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok||String(d.success)!=='true')throw new Error('Não consegui enviar agora. Tenta de novo em um minuto.');
+  $('cartao').classList.add('ok');pulso=1;$('feito').focus();
+ }catch(x){$('erro').textContent=x.message||'Não consegui enviar agora.'}
+ finally{b.disabled=false;b.lastChild.textContent='Enviar ideia'}
+});
+$('outra').addEventListener('click',()=>{$('f').reset();conta();$('cartao').classList.remove('ok');$('texto').focus()});
+
+// fundo: ondas de voz que reagem enquanto a pessoa digita
+const c=$('onda'),x=c.getContext('2d');let W,H,dpr,energia=0,pulso=0;
+function tam(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)}
+addEventListener('resize',tam);tam();
+$('texto').addEventListener('input',()=>{energia=Math.min(1,energia+.35)});
+const parado=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function quadro(t){
+ x.clearRect(0,0,W,H);
+ const g=x.createRadialGradient(W*.72,H*.45,0,W*.72,H*.45,Math.max(W,H)*.6);g.addColorStop(0,'rgba(30,120,190,.22)');g.addColorStop(1,'rgba(4,9,15,0)');x.fillStyle=g;x.fillRect(0,0,W,H);
+ const linhas=[[.62,'95,212,255',.22,1],[.66,'95,212,255',.12,.7],[.7,'232,181,74',.18,1.3]];
+ for(const[yf,cor,al,fr]of linhas){
+  x.beginPath();const amp=(14+energia*46+pulso*90)*(H/900);
+  for(let i=0;i<=W;i+=6){const k=i/W;const env=Math.sin(k*Math.PI);const y=H*yf+Math.sin(k*18*fr+t*.0016*fr)*amp*env*Math.sin(k*5+t*.0007);i?x.lineTo(i,y):x.moveTo(i,y)}
+  x.strokeStyle=`rgba(${cor},${al+energia*.25})`;x.lineWidth=1.4;x.stroke()}
+ energia*=.965;pulso*=.94;
+ if(!parado)requestAnimationFrame(quadro)}
+requestAnimationFrame(quadro);
+</script>
+</body></html>
