@@ -155,7 +155,7 @@ footer a{color:var(--tx2)}footer a:hover{color:var(--tx)}
 <footer><div class="wrap">N.E.R.V.E.S. · <a href="./">Início</a> · <a href="novidades.html">Novidades</a> · <a href="termos.html">Termos de uso</a> · <a href="privacidade.html">Privacidade</a></div></footer>
 
 <script>
-const FORM='https://formsubmit.co/ajax/eliassilva7476@gmail.com';
+const SERVIDOR='https://nerves-vendas.eliassilva7476.workers.dev';
 const $=id=>document.getElementById(id);
 // exemplos que vao trocando no campo vazio
 const EX=['lê em voz alta os e-mails novos quando eu chegar em casa','avisa quando meu jogo terminar de baixar','cria uma playlist com as músicas que eu mais pulo','me lembra de tomar água a cada 2 horas no trabalho','abre o Discord e entra na call dos amigos','fala o placar do meu time quando sair gol'];
@@ -168,13 +168,9 @@ $('f').addEventListener('submit',async e=>{
  if(txt.length<8){$('erro').textContent='Escreve um pouquinho mais pra eu entender a ideia.';$('texto').focus();return}
  const b=$('bt');b.disabled=true;b.lastChild.textContent='Enviando…';
  try{
-  const fd=new FormData($('f'));
-  if(fd.get('site'))throw new Error('');
-  const r=await fetch(FORM,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({
-   _subject:'💡 Ideia nova pro NERVES ('+fd.get('tipo')+')',_template:'table',_captcha:'false',
-   Assunto:fd.get('tipo'),Ideia:'Nerves, '+txt,Nome:fd.get('nome')||'(não informou)',Contato:fd.get('contato')||'(não informou)'})});
+  const r=await fetch(SERVIDOR+'/ideia',{method:'POST',body:new FormData($('f'))});
   const d=await r.json().catch(()=>({}));
-  if(!r.ok||String(d.success)!=='true')throw new Error('Não consegui enviar agora. Tenta de novo em um minuto.');
+  if(!r.ok||!d.ok)throw new Error(d.erro||'Não consegui enviar agora. Tenta de novo em um minuto.');
   $('cartao').classList.add('ok');pulso=1;$('feito').focus();
  }catch(x){$('erro').textContent=x.message||'Não consegui enviar agora.'}
  finally{b.disabled=false;b.lastChild.textContent='Enviar ideia'}
