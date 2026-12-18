@@ -39,7 +39,7 @@ nav .bt{min-height:42px;padding:0 20px;font-size:14px}
 </style>
 <nav id="nav"><div class="wrap">
  <a class="marca" href="#topo" aria-label="NERVES, início"><svg viewBox="0 0 40 40"><path d="M20 2 36 11v18L20 38 4 29V11z" fill="none" stroke="#5fd4ff" stroke-width="2"/><path d="M14 27V13l12 14V13" fill="none" stroke="#e8b54a" stroke-width="2.6" stroke-linejoin="round"/></svg><span>N.E.R.V.E.S.</span></a>
- <div class="links"><a href="#painel">Painel</a><a href="#video">Vídeo</a><a href="#requisitos">Requisitos</a><a href="#duvidas">Dúvidas</a><a href="#contato">Contato</a></div>
+ <div class="links"><a href="#painel">Painel</a><a href="#video">Vídeo</a><a href="#como">Como recebo</a><a href="#requisitos">Requisitos</a><a href="#duvidas">Dúvidas</a><a href="#contato">Contato</a></div>
  <a class="bt cheio" href="#comprar">Comprar</a>
 </div></nav>
 
@@ -110,6 +110,43 @@ nav .bt{min-height:42px;padding:0 20px;font-size:14px}
 (()=>{const bs=[...document.querySelectorAll('.abas button')],vs=[...document.querySelectorAll('video.vd')];
 bs.forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.v;bs.forEach((x,j)=>x.setAttribute('aria-selected',j===i));vs.forEach((v,j)=>{if(j!==i){v.pause();v.hidden=true}else v.hidden=false})}))})();
 </script>
+
+<style>
+#como{padding:clamp(56px,8vw,100px) 0;border-top:1px solid var(--linha)}
+#como h2{font-size:clamp(30px,4vw,46px);font-weight:600;margin:0 0 8px}
+#como .sub{color:var(--tx2);margin:0 0 32px}
+.passos4{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--linha);background:rgba(6,16,26,.6);counter-reset:p}
+.passos4 li{padding:24px clamp(16px,2vw,24px) 26px;counter-increment:p;position:relative}
+.passos4 li+li{border-left:1px solid var(--linha)}
+.passos4 li::before{content:counter(p);display:grid;place-items:center;width:34px;height:38px;margin-bottom:14px;font:700 16px Saira,sans-serif;color:#021019;background:var(--ciano);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.passos4 h3{font:600 19px Saira,sans-serif;margin:0 0 8px}
+.passos4 p{color:var(--tx2);font-size:15px;line-height:1.55;margin:0}
+.passos4 b{color:var(--tx);font-weight:600}
+.telas2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,3vw,32px);margin-top:clamp(24px,4vw,40px)}
+.telas2 figure{margin:0}
+.telas2 img{width:100%;height:auto;display:block;border:1px solid var(--linha);box-shadow:0 0 60px -30px rgba(95,212,255,.5)}
+.telas2 figcaption{color:var(--tx2);font-size:14px;margin-top:10px}
+.seguro{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:28px;color:var(--tx2);font-size:15px}
+.seguro span::before{content:"";display:inline-block;width:7px;height:7px;margin-right:10px;transform:rotate(45deg);border:1.5px solid var(--ouro);vertical-align:1px}
+.seguro a{color:var(--ciano)}
+@media(max-width:900px){.passos4{grid-template-columns:1fr 1fr}.passos4 li:nth-child(3){border-left:0}.passos4 li:nth-child(n+3){border-top:1px solid var(--linha)}}
+@media(max-width:560px){.passos4,.telas2{grid-template-columns:1fr}.passos4 li+li{border-left:0;border-top:1px solid var(--linha)}}
+</style>
+<section id="como"><div class="wrap">
+ <h2>Como você recebe o NERVES</h2>
+ <p class="sub">Do pagamento até chamar “Nerves” pela primeira vez leva uns 10 minutos.</p>
+ <ol class="passos4">
+  <li><h3>Pague</h3><p>Pix, cartão ou boleto, na página do <b>Mercado Pago</b>. Os dados do seu cartão ficam com o Mercado Pago, não passam por mim.</p></li>
+  <li><h3>Receba a chave</h3><p>Pagou, a página já mostra a <b>sua chave</b> e o botão de baixar. No Pix leva segundos. No boleto, até 3 dias úteis.</p></li>
+  <li><h3>Instale</h3><p>Um instalador só, com tudo dentro. Se aparecer “O Windows protegeu o computador”, clique em <b>Mais informações</b> e <b>Executar assim mesmo</b>. Isso aparece pra todo programa novo sem selo pago da Microsoft.</p></li>
+  <li><h3>Cole a chave e use</h3><p>O NERVES abre pedindo a chave. Depois ele mesmo te guia pra ligar a inteligência artificial (conta grátis no Groq) e o WhatsApp.</p></li>
+ </ol>
+ <div class="telas2">
+  <figure><img src="compra_chave.jpg" width="680" height="422" loading="lazy" alt="Página de pagamento aprovado, com a chave de ativação e os botões Copiar a chave e Baixar o NERVES"><figcaption>O que aparece depois de pagar (chave de exemplo)</figcaption></figure>
+  <figure><img src="compra_ativar.jpg" width="680" height="422" loading="lazy" alt="Tela do NERVES pedindo a chave de ativação"><figcaption>O que aparece quando você abre o NERVES</figcaption></figure>
+ </div>
+ <div class="seguro"><span>A chave vale pra 1 computador</span><span>Perdeu a chave? Recupere em <a href="#comprar">Já comprei</a></span><span>Travou em algum passo? <a href="#contato">Me chama</a></span></div>
+</div></section>
 
 <style>
 #comprar{padding:clamp(80px,11vw,150px) 0;text-align:center;position:relative;overflow:hidden}
